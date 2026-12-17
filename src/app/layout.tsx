@@ -1,17 +1,22 @@
 import type { Metadata } from "next";
-import type { ReactNode } from "react";
-import "leaflet/dist/leaflet.css";
+import { Navigation } from "@/components/navigation";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: { default: "BiciLima", template: "%s | BiciLima" },
-  description: "Consulta el mapa de ciclovías del proyecto académico BiciLima.",
+  title: { default: "Mi Minimarket", template: "%s | Mi Minimarket" },
+  description: "Control de fiados y pendientes de Yape para el minimarket.",
 };
 
-export default function RootLayout({ children }: { children: ReactNode }) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="es">
-      <body>{children}</body>
+    <html lang="es-PE">
+      <body>
+        <Navigation />
+        <div className="workspace">
+          <header className="topbar"><span>Mi Minimarket</span><span className="demo-chip"><i className="demo-dot" /> Prueba local</span></header>
+          <main className="content">{children}</main>
+        </div>
+      </body>
     </html>
   );
 }

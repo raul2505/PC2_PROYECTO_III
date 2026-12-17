@@ -1,40 +1,35 @@
 {
-  "name": "pc2-proyecto-iii",
+  "name": "mi-minimarket",
   "version": "0.1.0",
-  "private": true,
-  "engines": {
-    "node": "24.x"
-  },
+  "description": "",
   "scripts": {
+    "test": "node --test tests/demo.test.mjs",
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
-    "typecheck": "next typegen && tsc --noEmit",
-    "test": "vitest run"
+    "typecheck": "next typegen && tsc --noEmit"
   },
   "dependencies": {
-    "@supabase/ssr": "0.12.7",
-    "@supabase/supabase-js": "2.119.2",
-    "leaflet": "1.9.4",
-    "next": "16.4.6",
+    "lucide-react": "1.93.0",
+    "next": "16.5.2",
     "react": "19.3.1",
-    "react-dom": "19.3.1",
-    "zod": "4.6.7"
+    "react-dom": "19.3.1"
   },
   "devDependencies": {
-    "@types/leaflet": "1.9.21",
-    "@types/node": "24.19.2",
-    "@types/react": "19.3.0",
+    "@tailwindcss/postcss": "4.3.5",
+    "@types/node": "24.19.5",
+    "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
     "eslint": "9.39.5",
-    "eslint-config-next": "16.4.6",
-    "supabase": "3.2.0",
-    "typescript": "5.9.3",
-    "vercel": "66.4.0",
-    "vitest": "5.1.1"
+    "eslint-config-next": "16.5.2",
+    "postcss": "8.5.35",
+    "tailwindcss": "4.3.5",
+    "typescript": "5.9.3"
   },
-  "overrides": {
-    "tar": "7.5.22"
-  }
+  "type": "module",
+  "engines": {
+    "node": "24.x"
+  },
+  "private": true
 }
