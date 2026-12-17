@@ -1,5 +1,8 @@
-import { redirect } from "next/navigation";
+import { Dashboard } from "@/components/dashboard";
+import { dateInLima } from "@/lib/demo";
 
-export default function Home() {
-  redirect("/mapa");
+export const dynamic = "force-dynamic";
+
+export default function HomePage() {
+  return <Dashboard today={dateInLima(new Date().toISOString())} />;
 }
