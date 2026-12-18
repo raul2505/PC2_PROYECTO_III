@@ -4,7 +4,7 @@ import { useSyncExternalStore } from "react";
 import { clients, movements } from "./demo";
 import type { Ledger } from "./ledger";
 
-const key = "mi-minimarket:ledger:v1";
+const key = "mi-minimarket:ledger:v2";
 const initial: Ledger = { clients, movements };
 const subscriptions = new Set<() => void>();
 let cachedRaw: string | null = null;

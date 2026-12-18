@@ -1,6 +1,6 @@
 # Mi Minimarket
 
-Prototipo local de un minimarket peruano para consultar fiados, pendientes de Yape y pagos registrados. La fase 1 incluye Inicio, Clientes, Movimientos e Historial con cinco clientes ficticios. Puedes registrar clientes y movimientos. Los datos nuevos se guardan en el navegador y se suman a los datos iniciales de demostración. Usa datos ficticios durante esta prueba. Las pestañas del mismo navegador comparten el registro. Un navegador diferente tiene su propio registro.
+Prototipo local de un minimarket peruano para consultar fiados, pendientes de Yape y pagos registrados. La fase 1 incluye Inicio, Clientes, Movimientos e Historial con el registro inicialmente vacío. Puedes registrar clientes y movimientos. Los datos nuevos se guardan en el navegador. Usa datos ficticios durante esta prueba. Las pestañas del mismo navegador comparten el registro. Un navegador diferente tiene su propio registro.
 
 ## Ejecutar en Windows
 

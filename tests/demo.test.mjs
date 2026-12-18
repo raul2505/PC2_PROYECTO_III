@@ -2,17 +2,10 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { balances, clients, dateInLima, movements, soles } from "../src/lib/demo.ts";
 
-test("el prototipo contiene cinco clientes y operaciones con referencias válidas", () => {
-  assert.equal(clients.length, 5);
-  assert.equal(new Set(clients.map(({ id }) => id)).size, clients.length);
-  assert.equal(new Set(movements.map(({ id }) => id)).size, movements.length);
-  assert.ok(movements.every(({ clientId }) => clients.some(({ id }) => id === clientId)));
-});
-
-test("los pagos reducen solo su categoría y las cuentas suman el saldo general", () => {
-  assert.deepEqual(balances("CLI-001"), { fiado: 6070, yape: 0 });
-  assert.deepEqual(balances("CLI-004"), { fiado: 0, yape: 1640 });
-  assert.deepEqual(balances(), { fiado: 13260, yape: 7960 });
+test("el registro inicial está vacío y los saldos son cero", () => {
+  assert.deepEqual(clients, []);
+  assert.deepEqual(movements, []);
+  assert.deepEqual(balances(), { fiado: 0, yape: 0 });
 });
 
 test("el día contable usa la zona de Lima y los saldos se muestran en soles", () => {
@@ -30,9 +23,10 @@ test("registra un cliente con teléfono peruano normalizado y consentimiento", a
 });
 
 test("registra una deuda y un pago parcial sin duplicar, sobrepagar ni mezclar categorías", async () => {
-  const { addMovement } = await import("../src/lib/ledger.ts");
-  const base = { clients, movements: [] };
-  const entry = { clientId: clients[0].id, category: "fiado", operation: "cargo", amount: "12,50" };
+  const { addMovement, makeClient } = await import("../src/lib/ledger.ts");
+  const client = makeClient({ name: "Cliente Prueba", phone: "900000001" }, "test-client");
+  const base = { clients: [client], movements: [] };
+  const entry = { clientId: client.id, category: "fiado", operation: "cargo", amount: "12,50" };
   const date = "2026-12-16T16:00:00Z";
   const billed = addMovement(base, entry, "one", date);
   assert.equal(addMovement(billed, entry, "one", date), billed);
